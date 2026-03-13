@@ -7,6 +7,7 @@ from umqtt.robust import MQTTClient
 import config
 from servo import click_switch
 from files import read_pem
+from led import led_toggle
 
 class MQTTEnvelope:
     MQTT_CLIENT_KEY = config.KEY_NAME
@@ -39,9 +40,12 @@ class MQTTEnvelope:
         topic_str = topic.decode()
         msg_str = msg.decode()
 
-        if topic_str.strip() is config.TOPIC_NAME and msg_str.strip() is config.MESSAGE_NAME:
-            print(f"RX: {topic_str}\n\t{msg_str}")
-            click_switch()
+        if topic_str.strip() is config.TOPIC_NAME:
+            print(f'TOPIC: {topic_str} - {msg_str}')
+            if msg_str.strip() is config.MESSAGE_NAME:
+                click_switch()
+            elif msg_str.strip() is 'LED':
+                led_toggle()
 
     def connect_broker(self, clean_session= True, timeout=None):
         try:

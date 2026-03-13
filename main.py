@@ -1,17 +1,15 @@
-from machine import Pin
 from ntptime import settime
 import time
 from network_wrapper import connect_internet, reconnect_internet, is_online
 from mqtt import MQTTEnvelope
-
-led = Pin("LED", Pin.OUT)
+from led import led_on
 
 if __name__ == "__main__":
     connect_internet()
     settime()
     mqtt_service = MQTTEnvelope()
     mqtt_service.connect_broker()
-    led.on()
+    led_on()
 
     while True:
         try:
